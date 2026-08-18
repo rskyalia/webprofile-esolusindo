@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { gsap } from "../lib/gsap";
-import SectionHeader from "./SectionHeader";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const products = [
   {
@@ -116,12 +118,20 @@ export default function ProductSection() {
       aria-labelledby="product-title"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <SectionHeader
-          label="Produk Kami"
-          title="Solusi Teknologi Terlengkap"
-          titleId="product-title"
-          description="Dari aplikasi pendidikan hingga sistem pemerintahan, kami hadir dengan produk yang siap pakai maupun dikembangkan khusus."
-        />
+        <div className="text-center mb-16">
+          <span className="text-sm font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-widest">
+            Produk Kami
+          </span>
+          <h2
+            id="product-title"
+            className="mt-3 text-3xl md:text-4xl font-bold text-foreground tracking-tight"
+          >
+            Solusi Teknologi Terlengkap
+          </h2>
+          <p className="mt-4 text-muted max-w-xl mx-auto text-base leading-relaxed">
+            Dari aplikasi pendidikan hingga sistem pemerintahan, kami hadir dengan produk yang siap pakai maupun dikembangkan khusus.
+          </p>
+        </div>
 
         <div
           ref={cardsRef}

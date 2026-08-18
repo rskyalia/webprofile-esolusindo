@@ -2,9 +2,10 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { gsap } from "../lib/gsap";
-import SectionHeader from "./SectionHeader";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+gsap.registerPlugin(ScrollTrigger);
 const mitraList = [
   {
     name: "Klinik Bhakti Pratama",
@@ -114,12 +115,20 @@ export default function MitraSection() {
       aria-labelledby="mitra-title"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <SectionHeader
-          label="Mitra Kami"
-          title="Dipercaya oleh Berbagai Institusi"
-          titleId="mitra-title"
-          description="Kami telah bekerja sama dengan institusi kesehatan, pendidikan, pemerintahan, dan organisasi sosial di berbagai daerah."
-        />
+        <div className="text-center mb-16">
+          <span className="text-sm font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-widest">
+            Mitra Kami
+          </span>
+          <h2
+            id="mitra-title"
+            className="mt-3 text-3xl md:text-4xl font-bold text-foreground tracking-tight"
+          >
+            Dipercaya oleh Berbagai Institusi
+          </h2>
+          <p className="mt-4 text-muted max-w-xl mx-auto text-base leading-relaxed">
+            Kami telah bekerja sama dengan institusi kesehatan, pendidikan, pemerintahan, dan organisasi sosial di berbagai daerah.
+          </p>
+        </div>
 
         <div
           ref={cardsRef}
