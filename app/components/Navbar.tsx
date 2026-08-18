@@ -77,7 +77,7 @@ export default function Navbar() {
           className="flex items-center gap-2 group"
           aria-label="Esolusindo - Beranda"
         >
-          <div className="w-8 h-8 rounded-lg overflow-hidden bg-blue-700 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-lg overflow-hidden">
             <Image
               src="/image/icon/logoesolusindo.png"
               alt="Logo Esolusindo"

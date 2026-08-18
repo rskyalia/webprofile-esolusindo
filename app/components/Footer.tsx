@@ -61,7 +61,7 @@ export default function Footer() {
         <div className="opacity-0 grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           <div className="lg:col-span-2">
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-9 h-9 rounded-lg overflow-hidden bg-blue-700 flex items-center justify-center shadow-md">
+              <div className="w-9 h-9 rounded-lg overflow-hidden">
                 <Image
                   src="/image/icon/logoesolusindo.png"
                   alt="Logo Esolusindo"
