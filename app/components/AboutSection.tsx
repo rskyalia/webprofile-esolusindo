@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -106,9 +107,20 @@ export default function AboutSection() {
     <section
       id="tentang"
       ref={sectionRef}
-      className="py-24 bg-background transition-colors duration-300"
+      className="relative py-24 bg-background transition-colors duration-300 overflow-hidden"
       aria-labelledby="about-title"
     >
+      {/* Decorative background illustration */}
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.18] dark:opacity-[0.12] select-none" aria-hidden="true">
+        <Image
+          src="/image/background/illustration-project/DrawKit Vector Illustration Project Manager (3).svg"
+          alt=""
+          width={700}
+          height={700}
+          className="object-contain"
+          priority={false}
+        />
+      </div>
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">

@@ -1,10 +1,17 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   MapPinIcon,
   PhoneIcon,
   EmailIcon,
 } from "./icons/SocialIcons";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const navLinks = [
   { label: "Beranda", href: "#beranda" },
@@ -48,9 +55,44 @@ const contactInfo = [
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const footerRef = useRef<HTMLElement>(null);
+  const brandRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const servicesRef = useRef<HTMLDivElement>(null);
+  const bottomRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const trigger = { trigger: footerRef.current, start: "top 90%", once: true };
+
+      gsap.fromTo(
+        brandRef.current,
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 0.75, ease: "power3.out", scrollTrigger: trigger }
+      );
+      gsap.fromTo(
+        navRef.current,
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 0.75, delay: 0.1, ease: "power3.out", scrollTrigger: trigger }
+      );
+      gsap.fromTo(
+        servicesRef.current,
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 0.75, delay: 0.2, ease: "power3.out", scrollTrigger: trigger }
+      );
+      gsap.fromTo(
+        bottomRef.current,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.6, delay: 0.35, ease: "power2.out", scrollTrigger: trigger }
+      );
+    }, footerRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
     <footer
+      ref={footerRef}
       className="bg-blue-950 dark:bg-slate-950 text-white transition-colors duration-300"
       role="contentinfo"
     >
@@ -58,7 +100,7 @@ export default function Footer() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
 
           {/* Brand column */}
-          <div className="lg:col-span-2">
+          <div ref={brandRef} className="lg:col-span-2 opacity-0">
             <div className="flex items-center gap-2 mb-4">
               <div className="w-9 h-9 rounded-lg overflow-hidden">
                 <Image
@@ -111,7 +153,7 @@ export default function Footer() {
           </div>
 
           {/* Navigation */}
-          <nav aria-label="Footer navigasi">
+          <nav ref={navRef} className="opacity-0" aria-label="Footer navigasi">
             <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
               Navigasi
             </h3>
@@ -130,7 +172,7 @@ export default function Footer() {
           </nav>
 
           {/* Services */}
-          <div>
+          <div ref={servicesRef} className="opacity-0">
             <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
               Layanan
             </h3>
@@ -145,7 +187,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="border-t border-blue-800/50 dark:border-slate-700/50 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div ref={bottomRef} className="opacity-0 border-t border-blue-800/50 dark:border-slate-700/50 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-blue-200/50 text-center sm:text-left">
             &copy; {currentYear} Esolusindo Software House. Semua hak dilindungi.
           </p>

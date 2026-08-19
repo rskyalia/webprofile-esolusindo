@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import SectionHeader from "./SectionHeader";
 
 gsap.registerPlugin(ScrollTrigger);
 const mitraList = [
@@ -111,24 +112,27 @@ export default function MitraSection() {
     <section
       id="mitra"
       ref={sectionRef}
-      className="py-24 bg-surface transition-colors duration-300"
+      className="relative py-24 bg-surface transition-colors duration-300 overflow-hidden"
       aria-labelledby="mitra-title"
     >
+      {/* Decorative background illustration */}
+      <div className="pointer-events-none absolute -left-20 top-1/2 -translate-y-1/2 opacity-[0.18] dark:opacity-[0.12] select-none" aria-hidden="true">
+        <Image
+          src="/image/background/illustration-project/DrawKit Vector Illustration Project Manager (12).svg"
+          alt=""
+          width={540}
+          height={540}
+          className="object-contain"
+          priority={false}
+        />
+      </div>
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <span className="text-sm font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-widest">
-            Mitra Kami
-          </span>
-          <h2
-            id="mitra-title"
-            className="mt-3 text-3xl md:text-4xl font-bold text-foreground tracking-tight"
-          >
-            Dipercaya oleh Berbagai Institusi
-          </h2>
-          <p className="mt-4 text-muted max-w-xl mx-auto text-base leading-relaxed">
-            Kami telah bekerja sama dengan institusi kesehatan, pendidikan, pemerintahan, dan organisasi sosial di berbagai daerah.
-          </p>
-        </div>
+        <SectionHeader
+          label="Mitra Kami"
+          title="Dipercaya oleh Berbagai Institusi"
+          titleId="mitra-title"
+          description="Kami telah bekerja sama dengan institusi kesehatan, pendidikan, pemerintahan, dan organisasi sosial di berbagai daerah."
+        />
 
         <div
           ref={cardsRef}

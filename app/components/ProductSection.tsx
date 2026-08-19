@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import SectionHeader from "./SectionHeader";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -114,24 +116,27 @@ export default function ProductSection() {
     <section
       id="produk"
       ref={sectionRef}
-      className="py-24 bg-background transition-colors duration-300"
+      className="relative py-24 bg-background transition-colors duration-300 overflow-hidden"
       aria-labelledby="product-title"
     >
+      {/* Decorative background illustration */}
+      <div className="pointer-events-none absolute -right-24 top-1/2 -translate-y-1/2 opacity-[0.18] dark:opacity-[0.12] select-none" aria-hidden="true">
+        <Image
+          src="/image/background/illustration-project/DrawKit Vector Illustration Project Manager (7).svg"
+          alt=""
+          width={600}
+          height={600}
+          className="object-contain"
+          priority={false}
+        />
+      </div>
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <span className="text-sm font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-widest">
-            Produk Kami
-          </span>
-          <h2
-            id="product-title"
-            className="mt-3 text-3xl md:text-4xl font-bold text-foreground tracking-tight"
-          >
-            Solusi Teknologi Terlengkap
-          </h2>
-          <p className="mt-4 text-muted max-w-xl mx-auto text-base leading-relaxed">
-            Dari aplikasi pendidikan hingga sistem pemerintahan, kami hadir dengan produk yang siap pakai maupun dikembangkan khusus.
-          </p>
-        </div>
+        <SectionHeader
+          label="Produk Kami"
+          title="Solusi Teknologi Terlengkap"
+          titleId="product-title"
+          description="Dari aplikasi pendidikan hingga sistem pemerintahan, kami hadir dengan produk yang siap pakai maupun dikembangkan khusus."
+        />
 
         <div
           ref={cardsRef}

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
+import SectionHeader from "./SectionHeader";
 import {
   LocationIcon,
   PhoneIcon,
@@ -89,25 +90,27 @@ export default function ContactSection() {
     <section
       id="hubungi"
       ref={sectionRef}
-      className="py-24 bg-surface transition-colors duration-300"
+      className="relative py-24 bg-surface transition-colors duration-300 overflow-hidden"
       aria-labelledby="contact-title"
     >
+      {/* Decorative background illustration */}
+      <div className="pointer-events-none absolute -right-16 bottom-0 opacity-[0.18] dark:opacity-[0.12] select-none" aria-hidden="true">
+        <Image
+          src="/image/background/illustration-project/DrawKit Vector Illustration Project Manager (18).svg"
+          alt=""
+          width={500}
+          height={500}
+          className="object-contain"
+          priority={false}
+        />
+      </div>
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <span className="text-sm font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-widest">
-            Hubungi Kami
-          </span>
-          <h2
-            id="contact-title"
-            className="mt-3 text-3xl md:text-4xl font-bold text-foreground tracking-tight"
-          >
-            Mari Berkolaborasi
-          </h2>
-          <p className="mt-4 text-muted max-w-xl mx-auto text-base leading-relaxed">
-            Ada proyek atau ingin magang bersama kami? Kirimkan pesan dan tim kami akan segera menghubungi Anda.
-          </p>
-        </div>
+        <SectionHeader
+          label="Hubungi Kami"
+          title="Mari Berkolaborasi"
+          titleId="contact-title"
+          description="Ada proyek atau ingin magang bersama kami? Kirimkan pesan dan tim kami akan segera menghubungi Anda."
+        />
 
         <div className="grid lg:grid-cols-2 gap-12 items-start">
           {/* ── Left: Contact Info ── */}
@@ -176,21 +179,21 @@ export default function ContactSection() {
               href="https://wa.me/6281234567890"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-2xl px-5 py-4 transition-colors shadow-md hover:shadow-lg group"
+              className="flex items-center gap-4 bg-emerald-500 hover:bg-emerald-600 text-white rounded-2xl px-5 py-4 transition-colors shadow-md hover:shadow-lg group"
               aria-label="Chat via WhatsApp"
             >
-              <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+              <div className="w-14 h-14 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
                 <Image
                   src="/image/icon/sosial-media/Front View/Whatsapp.png"
                   alt="WhatsApp"
-                  width={26}
-                  height={26}
+                  width={44}
+                  height={44}
                   className="object-contain"
                 />
               </div>
               <div className="flex-1">
-                <p className="font-semibold text-base">Chat via WhatsApp</p>
-                <p className="text-white/80 text-xs mt-0.5">+62 812-3456-7890 • Respons cepat</p>
+                <p className="font-semibold text-lg">Chat via WhatsApp</p>
+                <p className="text-white/80 text-sm mt-0.5">+62 812-3456-7890 • Respons cepat</p>
               </div>
               <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="white" strokeWidth={2} className="group-hover:translate-x-1 transition-transform" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
