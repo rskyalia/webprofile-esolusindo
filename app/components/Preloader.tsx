@@ -4,14 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 
-/**
- * Preloader — shown once per session.
- * Sequence:
- *  1. Logo + tagline fade / scale in
- *  2. Progress bar fills left→right (simulated, ~1.6 s)
- *  3. Counter 0 → 100 %
- *  4. Two curtain panels wipe up (top) & down (bottom) revealing the page
- */
 export default function Preloader({ onComplete }: { onComplete: () => void }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const topCurtainRef = useRef<HTMLDivElement>(null);
@@ -22,11 +14,9 @@ export default function Preloader({ onComplete }: { onComplete: () => void }) {
   const counterRef = useRef<HTMLSpanElement>(null);
   const progressWrapRef = useRef<HTMLDivElement>(null);
 
-  // keep progress counter in sync
   const [count, setCount] = useState(0);
 
   useEffect(() => {
-    // Don't run if already done (e.g. hot-reload)
     const done = sessionStorage.getItem("preloader-done");
     if (done) {
       onComplete();
@@ -41,33 +31,33 @@ export default function Preloader({ onComplete }: { onComplete: () => void }) {
         },
       });
 
-      /* ── 1. Entrance: logo + tagline ── */
+      /* ── 1. Entrance: logo + tagline with 3D feel ── */
       tl.set(rootRef.current, { autoAlpha: 1 })
         .fromTo(
           logoRef.current,
-          { scale: 0.6, opacity: 0, y: 24 },
-          { scale: 1, opacity: 1, y: 0, duration: 0.75, ease: "back.out(1.7)" }
+          { scale: 0.7, opacity: 0, y: 30, rotateX: 15 },
+          { scale: 1, opacity: 1, y: 0, rotateX: 0, duration: 0.8, ease: "back.out(1.7)" }
         )
         .fromTo(
           taglineRef.current,
-          { opacity: 0, y: 14 },
+          { opacity: 0, y: 15 },
           { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
           "-=0.3"
         )
         .fromTo(
           progressWrapRef.current,
-          { opacity: 0, y: 10 },
-          { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" },
+          { opacity: 0, y: 12 },
+          { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" },
           "-=0.2"
         );
 
-      /* ── 2. Progress bar + counter (runs 1.4 s) ── */
+      /* ── 2. Progress bar + counter ── */
       tl.to(
         progressBarRef.current,
         {
           width: "100%",
-          duration: 1.4,
-          ease: "power1.inOut",
+          duration: 1.3,
+          ease: "power2.inOut",
           onUpdate() {
             const p = Math.round(
               (gsap.getProperty(progressBarRef.current, "width") as number /
@@ -77,29 +67,30 @@ export default function Preloader({ onComplete }: { onComplete: () => void }) {
             setCount(Math.min(p, 100));
           },
         },
-        "+=0.1"
+        "+=0.05"
       );
 
-      /* ── 3. Brief pause, then curtain exit ── */
+      /* ── 3. Exit Animation: Curtains Split ── */
       tl.to([logoRef.current, taglineRef.current, progressWrapRef.current], {
         opacity: 0,
-        y: -20,
+        scale: 0.9,
+        y: -15,
         duration: 0.35,
         ease: "power2.in",
-        stagger: 0.06,
+        stagger: 0.05,
       });
 
       tl.to(
         topCurtainRef.current,
-        { yPercent: -100, duration: 0.65, ease: "power3.inOut" },
+        { yPercent: -100, duration: 0.7, ease: "power4.inOut" },
         "<"
       ).to(
         botCurtainRef.current,
-        { yPercent: 100, duration: 0.65, ease: "power3.inOut" },
+        { yPercent: 100, duration: 0.7, ease: "power4.inOut" },
         "<"
       );
 
-      /* ── 4. Hide root after curtains gone ── */
+      /* ── 4. Hide root ── */
       tl.set(rootRef.current, { autoAlpha: 0 });
     }, rootRef);
 
@@ -108,7 +99,6 @@ export default function Preloader({ onComplete }: { onComplete: () => void }) {
   }, []);
 
   return (
-    /* Root: covers full viewport, sits above everything */
     <div
       ref={rootRef}
       className="fixed inset-0 z-[9999] pointer-events-none"
@@ -118,32 +108,37 @@ export default function Preloader({ onComplete }: { onComplete: () => void }) {
       {/* ── Top curtain ── */}
       <div
         ref={topCurtainRef}
-        className="absolute inset-x-0 top-0 h-1/2 bg-[#060d1f]"
+        className="absolute inset-x-0 top-0 h-1/2 bg-[#040814]"
         style={{ transformOrigin: "top center" }}
       />
 
       {/* ── Bottom curtain ── */}
       <div
         ref={botCurtainRef}
-        className="absolute inset-x-0 bottom-0 h-1/2 bg-[#060d1f]"
+        className="absolute inset-x-0 bottom-0 h-1/2 bg-[#040814]"
         style={{ transformOrigin: "bottom center" }}
       />
 
-      {/* ── Center content (sits between curtains) ── */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 bg-[#060d1f]">
-        {/* Logo */}
-        <div ref={logoRef} className="flex flex-col items-center gap-3 opacity-0">
-          <div className="w-20 h-20 rounded-2xl overflow-hidden shadow-2xl ring-4 ring-white/10">
-            <Image
-              src="/image/icon/logoesolusindo.png"
-              alt="Logo Esolusindo"
-              width={80}
-              height={80}
-              className="object-contain w-full h-full"
-              priority
-            />
+      {/* ── Center content ── */}
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 bg-[#040814]">
+        {/* Glowing 3D Emblem Container */}
+        <div ref={logoRef} className="flex flex-col items-center gap-4 opacity-0 relative">
+          <div className="relative w-24 h-24">
+            <div className="absolute inset-0 rounded-3xl bg-blue-500 blur-2xl opacity-50 animate-pulse" />
+            <div className="relative w-full h-full rounded-3xl bg-gradient-to-tr from-blue-600 to-cyan-400 p-1 flex items-center justify-center shadow-2xl border border-white/20">
+              <div className="w-full h-full rounded-[22px] bg-[#060c1d] flex items-center justify-center p-3">
+                <Image
+                  src="/image/icon/logoesolusindo.png"
+                  alt="Logo Esolusindo"
+                  width={80}
+                  height={80}
+                  className="object-contain w-full h-full"
+                  priority
+                />
+              </div>
+            </div>
           </div>
-          <span className="text-2xl font-bold text-white tracking-tight">
+          <span className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
             Esolusindo
           </span>
         </div>
@@ -151,24 +146,23 @@ export default function Preloader({ onComplete }: { onComplete: () => void }) {
         {/* Tagline */}
         <p
           ref={taglineRef}
-          className="text-blue-300/80 text-sm tracking-widest uppercase opacity-0"
+          className="text-cyan-300 text-xs sm:text-sm tracking-[0.25em] uppercase font-bold opacity-0"
         >
           Solutions Today, Innovation Tomorrow
         </p>
 
-        {/* Progress */}
-        <div ref={progressWrapRef} className="w-56 opacity-0">
-          {/* Bar */}
-          <div className="h-[3px] w-full rounded-full bg-white/10 overflow-hidden">
+        {/* Progress bar container */}
+        <div ref={progressWrapRef} className="w-64 opacity-0 mt-2">
+          <div className="h-[4px] w-full rounded-full bg-white/10 overflow-hidden relative">
             <div
               ref={progressBarRef}
-              className="h-full rounded-full bg-gradient-to-r from-blue-500 to-blue-300"
+              className="h-full rounded-full bg-gradient-to-r from-blue-600 via-cyan-400 to-blue-400 shadow-[0_0_12px_#38bdf8]"
               style={{ width: "0%" }}
             />
           </div>
-          {/* Counter */}
-          <div className="mt-2 text-right">
-            <span ref={counterRef} className="text-xs text-blue-300/60 tabular-nums">
+          <div className="mt-2.5 flex justify-between items-center text-xs">
+            <span className="text-slate-400 text-[11px] font-medium">Memuat Sistem</span>
+            <span ref={counterRef} className="text-cyan-300 font-bold tabular-nums">
               {count}%
             </span>
           </div>

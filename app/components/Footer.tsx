@@ -15,19 +15,19 @@ gsap.registerPlugin(ScrollTrigger);
 
 const navLinks = [
   { label: "Beranda", href: "#beranda" },
-  { label: "Tentang", href: "#tentang" },
-  { label: "Mitra", href: "#mitra" },
-  { label: "Produk", href: "#produk" },
-  { label: "Hubungi", href: "#hubungi" },
+  { label: "Tentang Kami", href: "#tentang" },
+  { label: "Mitra Kolaborasi", href: "#mitra" },
+  { label: "Produk & Solusi", href: "#produk" },
+  { label: "Hubungi Kami", href: "#hubungi" },
 ];
 
 const services = [
-  "Pengembangan Web App",
-  "Aplikasi Mobile",
-  "Sistem Informasi",
-  "UI/UX Design",
-  "Cloud Solutions",
-  "Konsultasi IT",
+  "Pengembangan Web App Enterprise",
+  "Aplikasi Mobile iOS & Android",
+  "Sistem Informasi Manajemen (SIM)",
+  "Integrasi API & Cloud Services",
+  "Konsultasi Transformasi Digital",
+  "UI/UX & Product Design",
 ];
 
 const socialLinks = [
@@ -45,7 +45,7 @@ const contactInfo = [
   },
   {
     icon: <PhoneIcon size={16} />,
-    text: "+62 812-3456-7890",
+    text: "+62 812-3300-5553",
   },
   {
     icon: <EmailIcon size={16} />,
@@ -93,42 +93,52 @@ export default function Footer() {
   return (
     <footer
       ref={footerRef}
-      className="bg-blue-950 dark:bg-slate-950 text-white transition-colors duration-300"
+      className="relative bg-gradient-to-b from-slate-950 via-[#060c1d] to-[#040814] text-white transition-colors duration-400 border-t border-white/10 overflow-hidden"
       role="contentinfo"
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-16 pb-8">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+      {/* Top Luminous Ambient Glow Line */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-[2px] bg-gradient-to-r from-transparent via-blue-500 to-transparent opacity-60" />
 
+      {/* Ambient background blob */}
+      <div
+        className="pointer-events-none absolute bottom-0 left-1/4 w-[500px] h-[300px] rounded-full bg-blue-600/10 blur-[130px] select-none"
+        aria-hidden="true"
+      />
+
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-20 pb-10 relative z-10">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 mb-16">
           {/* Brand column */}
-          <div ref={brandRef} className="lg:col-span-2 opacity-0">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-9 h-9 rounded-lg overflow-hidden">
+          <div ref={brandRef} className="lg:col-span-5 opacity-0">
+            <div className="flex items-center gap-3 mb-5">
+              <div className="w-10 h-10 rounded-xl overflow-hidden bg-white/10 p-1 border border-white/20 shadow-md">
                 <Image
                   src="/image/icon/logoesolusindo.png"
                   alt="Logo Esolusindo"
-                  width={36}
-                  height={36}
-                  className="object-contain"
+                  width={40}
+                  height={40}
+                  className="object-contain w-full h-full"
                 />
               </div>
-              <span className="font-bold text-xl">Esolusindo</span>
+              <span className="font-extrabold text-2xl tracking-tight text-white">
+                Esolusindo
+              </span>
             </div>
 
-            <p className="text-blue-200/70 text-sm leading-relaxed max-w-xs mb-6">
-              Software house Jember yang berkomitmen menghadirkan solusi teknologi digital terbaik untuk bisnis dan institusi Anda.
+            <p className="text-slate-300 text-sm leading-relaxed max-w-sm mb-6">
+              Software house terdepan di Jember yang berdedikasi membangun ekosistem teknologi cerdas, scalable, dan berdampak bagi kemajuan bisnis di era digital.
             </p>
 
-            {/* Contact info dengan colored icons */}
-            <div className="space-y-2.5 mb-6">
+            {/* Contact info list */}
+            <div className="space-y-3 mb-8">
               {contactInfo.map((item) => (
-                <div key={item.text} className="flex items-start gap-2.5 text-sm text-blue-200/70">
-                  <span className="mt-0.5 shrink-0">{item.icon}</span>
-                  <span>{item.text}</span>
+                <div key={item.text} className="flex items-start gap-3 text-sm text-slate-300">
+                  <span className="mt-0.5 shrink-0 text-cyan-400">{item.icon}</span>
+                  <span className="leading-snug">{item.text}</span>
                 </div>
               ))}
             </div>
 
-            {/* Social icons */}
+            {/* 3D Social Media Badges */}
             <div className="flex gap-3" role="list" aria-label="Sosial media Esolusindo">
               {socialLinks.map((s) => (
                 <a
@@ -138,13 +148,13 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   role="listitem"
                   aria-label={`${s.name} Esolusindo`}
-                  className="hover:scale-110 hover:-translate-y-1 transition-all duration-200 drop-shadow-md hover:drop-shadow-xl"
+                  className="w-10 h-10 rounded-xl bg-white/[0.07] border border-white/15 flex items-center justify-center p-2 hover:scale-110 hover:-translate-y-1 hover:bg-white/15 transition-all duration-300 shadow-md"
                 >
                   <Image
                     src={s.src}
                     alt={s.name}
-                    width={34}
-                    height={34}
+                    width={28}
+                    height={28}
                     className="object-contain"
                   />
                 </a>
@@ -152,17 +162,22 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Navigation */}
-          <nav ref={navRef} className="opacity-0" aria-label="Footer navigasi">
-            <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
-              Navigasi
+          {/* Navigation Column */}
+          <nav ref={navRef} className="lg:col-span-3 opacity-0" aria-label="Footer navigasi">
+            <h3 className="text-xs font-bold uppercase tracking-widest text-cyan-400 mb-5">
+              Navigasi Halaman
             </h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-3">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-sm text-blue-200/70 hover:text-white transition-colors"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      const id = link.href.replace("#", "");
+                      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                    className="text-sm text-slate-300 hover:text-cyan-300 transition-colors inline-block cursor-pointer"
                   >
                     {link.label}
                   </a>
@@ -171,15 +186,16 @@ export default function Footer() {
             </ul>
           </nav>
 
-          {/* Services */}
-          <div ref={servicesRef} className="opacity-0">
-            <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
-              Layanan
+          {/* Services Column */}
+          <div ref={servicesRef} className="lg:col-span-4 opacity-0">
+            <h3 className="text-xs font-bold uppercase tracking-widest text-cyan-400 mb-5">
+              Layanan Utama
             </h3>
             <ul className="space-y-2.5">
               {services.map((s) => (
-                <li key={s}>
-                  <span className="text-sm text-blue-200/70">{s}</span>
+                <li key={s} className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
+                  <span className="text-sm text-slate-300">{s}</span>
                 </li>
               ))}
             </ul>
@@ -187,16 +203,19 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div ref={bottomRef} className="opacity-0 border-t border-blue-800/50 dark:border-slate-700/50 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-blue-200/50 text-center sm:text-left">
-            &copy; {currentYear} Esolusindo Software House. Semua hak dilindungi.
+        <div
+          ref={bottomRef}
+          className="opacity-0 border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4"
+        >
+          <p className="text-xs text-slate-400 text-center sm:text-left">
+            &copy; {currentYear} Esolusindo Software House. All rights reserved.
           </p>
-          <div className="flex items-center gap-4">
-            <Link href="#" className="text-xs text-blue-200/50 hover:text-white transition-colors">
+          <div className="flex items-center gap-5">
+            <Link href="#" className="text-xs text-slate-400 hover:text-white transition-colors">
               Kebijakan Privasi
             </Link>
-            <span className="text-blue-800 dark:text-slate-600" aria-hidden="true">•</span>
-            <Link href="#" className="text-xs text-blue-200/50 hover:text-white transition-colors">
+            <span className="text-slate-600" aria-hidden="true">•</span>
+            <Link href="#" className="text-xs text-slate-400 hover:text-white transition-colors">
               Syarat & Ketentuan
             </Link>
           </div>

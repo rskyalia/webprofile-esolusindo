@@ -24,12 +24,12 @@ export default function SectionHeader({
     const ctx = gsap.context(() => {
       gsap.fromTo(
         headerRef.current?.children ?? [],
-        { opacity: 0, y: 28 },
+        { opacity: 0, y: 30 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.75,
-          stagger: 0.12,
+          duration: 0.8,
+          stagger: 0.15,
           ease: "power3.out",
           scrollTrigger: {
             trigger: headerRef.current,
@@ -44,18 +44,24 @@ export default function SectionHeader({
   }, []);
 
   return (
-    <div ref={headerRef} className={`text-center mb-16 ${className}`}>
-      <span className="opacity-0 block text-sm font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-widest">
+    <div ref={headerRef} className={`text-center mb-16 max-w-3xl mx-auto px-4 ${className}`}>
+      {/* 3D Glass Badge */}
+      <div className="opacity-0 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 dark:bg-blue-400/10 border border-blue-500/20 dark:border-blue-400/20 text-blue-600 dark:text-blue-400 text-xs font-bold uppercase tracking-widest backdrop-blur-md shadow-sm mb-4">
+        <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" aria-hidden="true" />
         {label}
-      </span>
+      </div>
+
+      {/* Elegant 3D Title */}
       <h2
         id={titleId}
-        className="opacity-0 mt-3 text-3xl md:text-4xl font-bold text-foreground tracking-tight"
+        className="opacity-0 text-3xl sm:text-4xl md:text-5xl font-extrabold text-foreground tracking-tight leading-[1.2]"
       >
         {title}
       </h2>
+
+      {/* Description */}
       {description && (
-        <p className="opacity-0 mt-4 text-muted max-w-xl mx-auto text-base leading-relaxed">
+        <p className="opacity-0 mt-4 text-muted text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
           {description}
         </p>
       )}
